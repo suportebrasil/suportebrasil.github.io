@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b2d">
+  <meta name="description" content="Serviços Digitais BR: orientação para recuperação de acesso a contas e redes sociais pelos procedimentos oficiais das plataformas.">
+  <title>Serviços Digitais BR | Recuperação de Contas</title>
+  <style>
+    :root {
+      --navy: #070a2b;
+      --blue: #087bff;
+      --cyan: #00d9ff;
+      --purple: #8b18ff;
+      --text: #f7f8ff;
+      --muted: #cbd2ef;
+      --panel: rgba(11, 19, 68, .82);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(ellipse at 80% 35%, #102d91 0%, transparent 43%),
+                  radial-gradient(ellipse at 15% 55%, #27065c 0%, transparent 48%),
+                  linear-gradient(135deg, #080a2b, #10104b 58%, #071b50);
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .site-header {
+      position: relative;
+      z-index: 2;
+      padding: 18px 20px 15px;
+      background: rgba(4, 7, 32, .92);
+      border-bottom: 1px solid rgba(0, 217, 255, .35);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .18);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: block;
+      flex: 0 1 560px;
+      min-width: 0;
+      text-decoration: none;
+    }
+    .brand img {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      object-fit: contain;
+    }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
+    nav a { text-decoration: none; font-weight: 700; color: #f3f5ff; }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      max-width: 1120px;
+      margin: auto;
+      min-height: 480px;
+      padding: 62px 24px 42px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+    .hero-copy { text-align: left; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 8px 13px;
+      border: 1px solid rgba(0, 217, 255, .55);
+      border-radius: 30px;
+      color: #9cefff;
+      background: rgba(0, 120, 255, .12);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 18px;
+      max-width: 580px;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+    }
+    h1 span {
+      display: block;
+      background: linear-gradient(90deg, #00e0ff, #5b9bff 55%, #c16aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-copy p { max-width: 570px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 18px;
+      padding: 15px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(100deg, #a000ff, #087cff 85%);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 0 25px rgba(0, 125, 255, .32);
+      transition: transform .2s, filter .2s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .team-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+    }
+    .team-image {
+      display: block;
+      width: min(100%, 520px);
+      max-height: 390px;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .35));
+    }
+    section.content-section { padding: 52px 20px; }
+    .section-inner { max-width: 1120px; margin: auto; }
+    .section-title { margin: 0 0 10px; text-align: center; font-size: clamp(27px, 4vw, 36px); }
+    .section-subtitle { margin: 0 auto 32px; max-width: 720px; text-align: center; color: var(--muted); line-height: 1.65; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+      padding: 23px 16px;
+      text-align: center;
+      border: 1px solid rgba(72, 155, 255, .5);
+      border-radius: 19px;
+      background: linear-gradient(160deg, rgba(17, 35, 105, .9), rgba(18, 8, 66, .92));
+      box-shadow: inset 0 0 24px rgba(31, 112, 255, .08), 0 10px 25px rgba(0, 0, 0, .16);
+    }
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 13px;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #102c79, #25106b);
+      border: 1px solid rgba(0, 217, 255, .6);
+      color: #8feeff;
+      font-size: 29px;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(0, 217, 255, .12);
+    }
+    .service-card h3 { margin: 4px 0 8px; font-size: 19px; }
+    .service-card p { min-height: 72px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .price { margin-top: auto; padding-top: 18px; color: #8feeff; font-size: 25px; font-weight: 800; }
+    .service-card .button { width: 100%; margin-top: 16px; padding: 12px 9px; font-size: 13px; }
+    .how-panel {
+      max-width: 900px;
+      margin: 28px auto 0;
+      padding: 28px;
+      border: 1px solid rgba(80, 150, 255, .4);
+      border-radius: 18px;
+      background: var(--panel);
+      color: var(--muted);
+      line-height: 1.8;
+      text-align: center;
+    }
+    .how-panel p { margin: 0 0 12px; }
+    .how-panel p:last-child { margin-bottom: 0; }
+    .contact-section { text-align: center; background: rgba(3, 7, 35, .55); border-top: 1px solid rgba(0, 217, 255, .2); }
+    .contact-section p { color: var(--muted); line-height: 1.7; }
+    footer { padding: 25px 18px; text-align: center; color: #aeb8df; background: rgba(3, 5, 24, .9); font-size: 13px; line-height: 1.7; }
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hero { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      .site-header { padding: 15px 14px; }
+      .header-inner { flex-direction: column; gap: 14px; }
+      .brand { width: min(100%, 560px); flex-basis: auto; }
+      .brand img { width: 100%; }
+      nav { justify-content: center; gap: 13px 19px; font-size: 14px; }
+      .hero { display: flex; flex-direction: column; padding: 48px 20px 30px; gap: 22px; text-align: center; }
+      .hero-copy { text-align: center; }
+      h1 { font-size: clamp(38px, 10vw, 48px); margin-left: auto; margin-right: auto; }
+      .hero-copy p { font-size: 16px; }
+      .team-image { width: min(100%, 430px); max-height: 270px; }
+      section.content-section { padding: 42px 16px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .service-card { padding: 18px 12px; }
+      .service-card p { min-height: 92px; font-size: 13px; }
+      .service-card h3 { font-size: 17px; }
+      .price { font-size: 23px; }
+      .how-panel { padding: 21px 17px; font-size: 14px; }
+    }
+    @media (max-width: 360px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Serviços Digitais BR - Início">
+        <img src="logo-servicos-digitais.png" alt="Serviços Digitais BR — Praticidade, Segurança e Confiança">
+      </a>
+      <nav aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Atendimento e suporte digital</span>
+        <h1>Recuperação <span>de Contas</span></h1>
+        <p>Orientação profissional para recuperar o acesso às suas contas. Atendimento personalizado para Instagram, Facebook, WhatsApp, TikTok e E-mail.</p>
+        <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">☎ Fale pelo WhatsApp →</a>
+      </div>
+      <div class="team-wrap">
+        <img class="team-image" src="equipe-servicos-digitais.png" alt="Equipe de Serviços Digitais segurando uma placa de atendimento e suporte">
+      </div>
+    </section>
+
+    <section class="content-section" id="servicos">
+      <div class="section-inner">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <p class="section-subtitle">Escolha a plataforma para saber mais e conversar sobre seu caso.</p>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">◎</div>
+            <h3>Instagram</h3>
+            <p>Orientação para recuperar acesso, resolver dificuldades de login e proteger sua conta.</p>
+            <div class="price">R$ 55,00</div>
+            <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">f</div>
+            <h3>Facebook</h3>
+            <p>Ajuda para seguir os processos oficiais de recuperação e segurança da conta.</p>
+            <div class="price">R$ 55,00</div>
+            <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">◉</div>
+            <h3>WhatsApp</h3>
+            <p>Orientação para problemas de acesso, reativação e proteção da sua conta.</p>
+            <div class="price">R$ 55,00</div>
+            <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">♪</div>
+            <h3>TikTok</h3>
+            <p>Assistência com dificuldades de login e recuperação de acesso pelos canais oficiais.</p>
+            <div class="price">R$ 55,00</div>
+            <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">✉</div>
+            <h3>E-mail</h3>
+            <p>Orientação para recuperação de acesso a contas de e-mail, como Gmail e Outlook.</p>
+            <div class="price">R$ 55,00</div>
+            <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="como-funciona">
+      <div class="section-inner">
+        <h2 class="section-title">Como funciona?</h2>
+        <div class="how-panel">
+          <p>A SERVIÇOS DIGITAIS BR oferece assistência para recuperação de contas de uma forma simples, fácil e prática, prezando sempre pelo sigilo e pela segurança.</p>
+          <p>Você não precisa informar sua senha, compartilhar códigos de verificação ou baixar nenhum programa. O suporte é realizado por meio de atendimento direto pelo WhatsApp.</p>
+          <p>Oferecemos orientação para recuperar o acesso a perfis inativos, resolver problemas de acesso e auxiliar na recuperação de contas com verificação em duas etapas, utilizando os procedimentos oficiais das plataformas.</p>
+          <p>Nosso objetivo é proporcionar um atendimento rápido, seguro e acessível, com qualidade e preço justo.</p>
+          <p>Para mais informações, entre em contato pelo WhatsApp: <strong>(41) 99531-9402</strong>.</p>
+          <p><strong>Agradecemos pela confiança!<br>SERVIÇOS DIGITAIS BR</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section contact-section" id="contato">
+      <div class="section-inner">
+        <h2 class="section-title">Entre em contato</h2>
+        <p>Fale com a equipe pelo WhatsApp para tirar suas dúvidas e receber orientação.</p>
+        <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">☎ Conversar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SERVIÇOS DIGITAIS BR · Serviços Digitais e Suporte</p>
+    <p>Serviço independente. Não compartilhe senhas ou códigos de verificação.</p>
+  </footer>
+</body>
+</html>
