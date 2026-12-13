@@ -1,224 +1,545 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b2d">
+  <meta name="theme-color" content="#050b27">
   <meta name="description" content="Serviços Digitais BR: orientação para recuperação de acesso a contas e redes sociais pelos procedimentos oficiais das plataformas.">
   <title>Serviços Digitais BR | Recuperação de Contas</title>
   <style>
     :root {
-      --navy: #070a2b;
-      --blue: #087bff;
+      --bg: #050a22;
+      --panel: rgba(9, 24, 66, .78);
       --cyan: #00d9ff;
-      --purple: #8b18ff;
-      --text: #f7f8ff;
-      --muted: #cbd2ef;
-      --panel: rgba(11, 19, 68, .82);
+      --blue: #087bff;
+      --purple: #8b35ff;
+      --white: #f7f9ff;
+      --muted: #c5d2f0;
+      --line: rgba(0, 217, 255, .28);
+      --shadow: 0 20px 55px rgba(0, 0, 0, .32);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(ellipse at 80% 35%, #102d91 0%, transparent 43%),
-                  radial-gradient(ellipse at 15% 55%, #27065c 0%, transparent 48%),
-                  linear-gradient(135deg, #080a2b, #10104b 58%, #071b50);
+      color: var(--white);
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(0, 116, 255, .24), transparent 34rem),
+        radial-gradient(ellipse at 92% 42%, rgba(0, 217, 255, .13), transparent 32rem),
+        linear-gradient(145deg, #04081e 0%, #09133d 52%, #050a22 100%);
       min-height: 100vh;
+      overflow-x: hidden;
     }
+
     a { color: inherit; }
+
     .site-header {
-      position: relative;
-      z-index: 2;
-      padding: 18px 20px 15px;
-      background: rgba(4, 7, 32, .92);
-      border-bottom: 1px solid rgba(0, 217, 255, .35);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, .18);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(4, 8, 29, .86);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
     }
+
     .header-inner {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: auto;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
+
     .brand {
-      display: block;
-      flex: 0 1 560px;
-      min-width: 0;
-      text-decoration: none;
-    }
-    .brand img {
-      display: block;
-      width: 100%;
-      max-width: 560px;
-      height: auto;
-      object-fit: contain;
-    }
-    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
-    nav a { text-decoration: none; font-weight: 700; color: #f3f5ff; }
-    nav a:hover { color: var(--cyan); }
-    .hero {
-      max-width: 1120px;
-      margin: auto;
-      min-height: 480px;
-      padding: 62px 24px 42px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
     }
-    .hero-copy { text-align: left; }
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 15px;
-      padding: 8px 13px;
-      border: 1px solid rgba(0, 217, 255, .55);
-      border-radius: 30px;
-      color: #9cefff;
-      background: rgba(0, 120, 255, .12);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .7px;
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #fff;
+      font-size: 22px;
+      background: linear-gradient(145deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 24px rgba(0, 217, 255, .28);
+    }
+
+    .brand-name { line-height: 1.05; }
+
+    .brand-name small {
+      display: block;
+      margin-top: 4px;
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
-    h1 {
-      margin: 0 0 18px;
-      max-width: 580px;
-      font-size: clamp(38px, 5vw, 62px);
-      line-height: 1.05;
-      letter-spacing: -1.5px;
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
     }
-    h1 span {
-      display: block;
-      background: linear-gradient(90deg, #00e0ff, #5b9bff 55%, #c16aff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+
+    nav a {
+      text-decoration: none;
+      color: #dce7ff;
+      font-size: 14px;
+      font-weight: 700;
+      transition: color .2s;
     }
-    .hero-copy p { max-width: 570px; color: var(--muted); font-size: 18px; line-height: 1.75; }
-    .button {
+
+    nav a:hover { color: var(--cyan); }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 610px;
+      padding: 76px 0 66px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 42px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      right: 4%;
+      top: 12%;
+      pointer-events: none;
+      background: rgba(0, 130, 255, .10);
+      filter: blur(70px);
+    }
+
+    .hero-copy, .team-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 9px;
-      margin-top: 18px;
-      padding: 15px 24px;
-      border: 0;
+      padding: 9px 15px;
+      border: 1px solid rgba(0, 217, 255, .5);
       border-radius: 999px;
-      background: linear-gradient(100deg, #a000ff, #087cff 85%);
+      color: #a9f2ff;
+      background: rgba(0, 145, 255, .10);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      max-width: 650px;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: .99;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--cyan);
+      text-shadow: 0 0 30px rgba(0, 217, 255, .2);
+    }
+
+    .hero-copy p {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 23px;
+      border-radius: 999px;
+      background: linear-gradient(100deg, var(--purple), #075fff 68%, #00bce9);
       color: white;
       text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 0 25px rgba(0, 125, 255, .32);
+      font-weight: 900;
+      box-shadow: 0 10px 30px rgba(0, 115, 255, .25);
       transition: transform .2s, filter .2s;
     }
-    .button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+    .button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+    }
+
+    .button.secondary {
+      background: rgba(9, 25, 70, .72);
+      border: 1px solid rgba(0, 217, 255, .42);
+      box-shadow: none;
+    }
+
     .team-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-width: 0;
+      padding: 20px;
+      border: 1px solid rgba(0, 217, 255, .28);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(12, 42, 112, .55), rgba(8, 13, 47, .45));
+      box-shadow: var(--shadow), inset 0 0 40px rgba(0, 180, 255, .06);
     }
+
     .team-image {
       display: block;
       width: min(100%, 520px);
-      max-height: 390px;
+      max-height: 420px;
       object-fit: contain;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .35));
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .4));
     }
-    section.content-section { padding: 52px 20px; }
-    .section-inner { max-width: 1120px; margin: auto; }
-    .section-title { margin: 0 0 10px; text-align: center; font-size: clamp(27px, 4vw, 36px); }
-    .section-subtitle { margin: 0 auto 32px; max-width: 720px; text-align: center; color: var(--muted); line-height: 1.65; }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 0 auto 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(5, 15, 49, .72);
+    }
+
+    .trust-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .trust-icon {
+      color: var(--cyan);
+      font-size: 28px;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .trust-item small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section.content-section { padding: 76px 0; }
+
+    .section-heading {
+      text-align: center;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 10px 0;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -1.2px;
+    }
+
+    .section-subtitle {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
     }
+
     .service-card {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 0;
-      padding: 23px 16px;
+      padding: 25px 17px 20px;
       text-align: center;
-      border: 1px solid rgba(72, 155, 255, .5);
-      border-radius: 19px;
-      background: linear-gradient(160deg, rgba(17, 35, 105, .9), rgba(18, 8, 66, .92));
-      box-shadow: inset 0 0 24px rgba(31, 112, 255, .08), 0 10px 25px rgba(0, 0, 0, .16);
+      border: 1px solid rgba(55, 147, 255, .35);
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(15, 37, 99, .88), rgba(9, 13, 52, .92));
+      box-shadow: 0 14px 34px rgba(0, 0, 0, .18);
+      transition: transform .22s, border-color .22s, box-shadow .22s;
     }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 217, 255, .8);
+      box-shadow: 0 18px 40px rgba(0, 108, 255, .17);
+    }
+
     .service-icon {
       width: 58px;
       height: 58px;
       display: grid;
       place-items: center;
-      margin-bottom: 13px;
-      border-radius: 17px;
-      background: linear-gradient(145deg, #102c79, #25106b);
-      border: 1px solid rgba(0, 217, 255, .6);
-      color: #8feeff;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      color: #a8f5ff;
       font-size: 29px;
-      font-weight: 800;
-      box-shadow: 0 0 18px rgba(0, 217, 255, .12);
+      font-weight: 900;
+      border: 1px solid rgba(0, 217, 255, .6);
+      background: linear-gradient(145deg, rgba(0, 119, 255, .32), rgba(120, 35, 255, .25));
+      box-shadow: 0 0 22px rgba(0, 217, 255, .10);
     }
-    .service-card h3 { margin: 4px 0 8px; font-size: 19px; }
-    .service-card p { min-height: 72px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .price { margin-top: auto; padding-top: 18px; color: #8feeff; font-size: 25px; font-weight: 800; }
-    .service-card .button { width: 100%; margin-top: 16px; padding: 12px 9px; font-size: 13px; }
+
+    .service-card h3 {
+      margin: 3px 0 9px;
+      font-size: 18px;
+    }
+
+    .service-card p {
+      min-height: 88px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .price {
+      margin-top: auto;
+      padding: 18px 0 2px;
+      color: var(--cyan);
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .price small {
+      display: block;
+      margin-top: 2px;
+      color: #9baed7;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .service-card .button {
+      width: 100%;
+      min-height: 43px;
+      margin-top: 15px;
+      padding: 11px 8px;
+      font-size: 12px;
+    }
+
     .how-panel {
       max-width: 900px;
-      margin: 28px auto 0;
-      padding: 28px;
-      border: 1px solid rgba(80, 150, 255, .4);
-      border-radius: 18px;
-      background: var(--panel);
+      margin: auto;
+      padding: 32px;
+      border: 1px solid rgba(0, 217, 255, .3);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(10, 29, 79, .88), rgba(8, 12, 46, .92));
+      box-shadow: var(--shadow);
       color: var(--muted);
       line-height: 1.8;
-      text-align: center;
     }
-    .how-panel p { margin: 0 0 12px; }
+
+    .how-panel p { margin: 0 0 14px; }
     .how-panel p:last-child { margin-bottom: 0; }
-    .contact-section { text-align: center; background: rgba(3, 7, 35, .55); border-top: 1px solid rgba(0, 217, 255, .2); }
-    .contact-section p { color: var(--muted); line-height: 1.7; }
-    footer { padding: 25px 18px; text-align: center; color: #aeb8df; background: rgba(3, 5, 24, .9); font-size: 13px; line-height: 1.7; }
-    @media (max-width: 900px) {
-      .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .hero { grid-template-columns: 1fr 1fr; }
+
+    .security-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 22px;
+      padding: 17px 19px;
+      border-radius: 16px;
+      color: #dffbff;
+      background: rgba(0, 180, 220, .09);
+      border: 1px solid rgba(0, 217, 255, .25);
+      line-height: 1.6;
     }
-    @media (max-width: 650px) {
-      .site-header { padding: 15px 14px; }
-      .header-inner { flex-direction: column; gap: 14px; }
-      .brand { width: min(100%, 560px); flex-basis: auto; }
-      .brand img { width: 100%; }
-      nav { justify-content: center; gap: 13px 19px; font-size: 14px; }
-      .hero { display: flex; flex-direction: column; padding: 48px 20px 30px; gap: 22px; text-align: center; }
-      .hero-copy { text-align: center; }
-      h1 { font-size: clamp(38px, 10vw, 48px); margin-left: auto; margin-right: auto; }
-      .hero-copy p { font-size: 16px; }
-      .team-image { width: min(100%, 430px); max-height: 270px; }
-      section.content-section { padding: 42px 16px; }
-      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .service-card { padding: 18px 12px; }
-      .service-card p { min-height: 92px; font-size: 13px; }
-      .service-card h3 { font-size: 17px; }
+
+    .security-note span {
+      color: var(--cyan);
+      font-size: 22px;
+    }
+
+    .contact-section {
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(3, 9, 34, .1), rgba(3, 8, 27, .72));
+    }
+
+    .contact-section p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 26px 18px;
+      text-align: center;
+      color: #aebbdc;
+      background: rgba(2, 5, 20, .9);
+      font-size: 12px;
+      line-height: 1.8;
+      border-top: 1px solid rgba(0, 217, 255, .16);
+    }
+
+    footer p { margin: 4px; }
+
+    @media (max-width: 980px) {
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .hero { gap: 25px; }
+    }
+
+    @media (max-width: 700px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px 18px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px 18px;
+      }
+
+      nav a { font-size: 13px; }
+
+      .wrap { width: min(100% - 30px, 560px); }
+
+      .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding: 52px 0 34px;
+        text-align: center;
+      }
+
+      .hero-copy p {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 16px;
+      }
+
+      h1 {
+        font-size: clamp(43px, 12vw, 60px);
+        letter-spacing: -2px;
+      }
+
+      .hero-actions { justify-content: center; }
+
+      .team-wrap {
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      .team-image { max-height: 310px; }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+        gap: 17px;
+        padding: 18px;
+      }
+
+      .trust-item {
+        justify-content: flex-start;
+        max-width: 260px;
+        margin: auto;
+        width: 100%;
+      }
+
+      section.content-section { padding: 58px 0; }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .service-card { padding: 19px 12px 16px; }
+
+      .service-card p {
+        min-height: 105px;
+        font-size: 12px;
+      }
+
+      .service-card h3 { font-size: 16px; }
       .price { font-size: 23px; }
-      .how-panel { padding: 21px 17px; font-size: 14px; }
+
+      .how-panel {
+        padding: 22px 18px;
+        font-size: 14px;
+      }
     }
-    @media (max-width: 360px) {
+
+    @media (max-width: 380px) {
       .services-grid { grid-template-columns: 1fr; }
       .service-card p { min-height: 0; }
+      .hero-actions .button { width: 100%; }
     }
   </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#inicio" aria-label="Serviços Digitais BR - Início">
-        <img src="logo-servicos-digitais.png" alt="Serviços Digitais BR — Praticidade, Segurança e Confiança">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-name">
+          SERVIÇOS DIGITAIS
+          <small>Praticidade · Segurança · Confiança</small>
+        </span>
       </a>
+
       <nav aria-label="Menu principal">
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
@@ -229,56 +550,107 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
+    <section class="hero wrap" id="inicio">
       <div class="hero-copy">
         <span class="eyebrow">Atendimento e suporte digital</span>
         <h1>Recuperação <span>de Contas</span></h1>
-        <p>Orientação profissional para recuperar o acesso às suas contas. Atendimento personalizado para Instagram, Facebook, WhatsApp, TikTok e E-mail.</p>
-        <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">☎ Fale pelo WhatsApp →</a>
+        <p>
+          Orientação profissional para recuperar o acesso às suas contas.
+          Atendimento personalizado para Instagram, Facebook, WhatsApp,
+          TikTok e E-mail.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">
+            ☏ Fale pelo WhatsApp →
+          </a>
+          <a class="button secondary" href="#servicos">
+            Conheça os serviços
+          </a>
+        </div>
       </div>
+
       <div class="team-wrap">
-        <img class="team-image" src="equipe-servicos-digitais.png" alt="Equipe de Serviços Digitais segurando uma placa de atendimento e suporte">
+        <img class="team-image"
+             src="equipe-servicos-digitais.png"
+             alt="Equipe de Serviços Digitais segurando uma placa de atendimento e suporte">
       </div>
     </section>
 
+    <div class="trust-strip wrap" aria-label="Diferenciais do atendimento">
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">♢</span>
+        <div>
+          <strong>Segurança em primeiro lugar</strong>
+          <small>Sem compartilhar senhas ou códigos</small>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">ϟ</span>
+        <div>
+          <strong>Atendimento rápido</strong>
+          <small>Suporte direto pelo WhatsApp</small>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>Suporte especializado</strong>
+          <small>Orientação pelos canais oficiais</small>
+        </div>
+      </div>
+    </div>
+
     <section class="content-section" id="servicos">
-      <div class="section-inner">
-        <h2 class="section-title">Nossos Serviços</h2>
-        <p class="section-subtitle">Escolha a plataforma para saber mais e conversar sobre seu caso.</p>
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Como podemos ajudar</div>
+          <h2 class="section-title">Nossos Serviços</h2>
+          <p class="section-subtitle">
+            Escolha a plataforma para saber mais e conversar sobre seu caso.
+          </p>
+        </div>
+
         <div class="services-grid">
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">◎</div>
             <h3>Instagram</h3>
             <p>Orientação para recuperar acesso, resolver dificuldades de login e proteger sua conta.</p>
-            <div class="price">R$ 55,00</div>
+            <div class="price">R$ 55,00<small>Por atendimento</small></div>
             <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
           </article>
+
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">f</div>
             <h3>Facebook</h3>
             <p>Ajuda para seguir os processos oficiais de recuperação e segurança da conta.</p>
-            <div class="price">R$ 55,00</div>
+            <div class="price">R$ 55,00<small>Por atendimento</small></div>
             <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
           </article>
+
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">◉</div>
             <h3>WhatsApp</h3>
             <p>Orientação para problemas de acesso, reativação e proteção da sua conta.</p>
-            <div class="price">R$ 55,00</div>
+            <div class="price">R$ 55,00<small>Por atendimento</small></div>
             <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
           </article>
+
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">♪</div>
             <h3>TikTok</h3>
             <p>Assistência com dificuldades de login e recuperação de acesso pelos canais oficiais.</p>
-            <div class="price">R$ 55,00</div>
+            <div class="price">R$ 55,00<small>Por atendimento</small></div>
             <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
           </article>
+
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">✉</div>
             <h3>E-mail</h3>
             <p>Orientação para recuperação de acesso a contas de e-mail, como Gmail e Outlook.</p>
-            <div class="price">R$ 55,00</div>
+            <div class="price">R$ 55,00<small>Por atendimento</small></div>
             <a class="button" href="https://mpago.la/1EVW1bg" target="_blank" rel="noopener noreferrer">Pagar com Pix ou cartão</a>
           </article>
         </div>
@@ -286,24 +658,76 @@
     </section>
 
     <section class="content-section" id="como-funciona">
-      <div class="section-inner">
-        <h2 class="section-title">Como funciona?</h2>
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="section-kicker">Transparência e cuidado</div>
+          <h2 class="section-title">Como funciona?</h2>
+          <p class="section-subtitle">
+            Entenda como é feito o atendimento da Serviços Digitais BR.
+          </p>
+        </div>
+
         <div class="how-panel">
-          <p>A SERVIÇOS DIGITAIS BR oferece assistência para recuperação de contas de uma forma simples, fácil e prática, prezando sempre pelo sigilo e pela segurança.</p>
-          <p>Você não precisa informar sua senha, compartilhar códigos de verificação ou baixar nenhum programa. O suporte é realizado por meio de atendimento direto pelo WhatsApp.</p>
-          <p>Oferecemos orientação para recuperar o acesso a perfis inativos, resolver problemas de acesso e auxiliar na recuperação de contas com verificação em duas etapas, utilizando os procedimentos oficiais das plataformas.</p>
-          <p>Nosso objetivo é proporcionar um atendimento rápido, seguro e acessível, com qualidade e preço justo.</p>
-          <p>Para mais informações, entre em contato pelo WhatsApp: <strong>(41) 99531-9402</strong>.</p>
-          <p><strong>Agradecemos pela confiança!<br>SERVIÇOS DIGITAIS BR</strong></p>
+          <p>
+            A SERVIÇOS DIGITAIS BR oferece assistência para recuperação de
+            contas de uma forma simples, fácil e prática, prezando sempre
+            pelo sigilo e pela segurança.
+          </p>
+
+          <p>
+            Você não precisa informar sua senha, compartilhar códigos de
+            verificação ou baixar nenhum programa. O suporte é realizado
+            por meio de atendimento direto pelo WhatsApp.
+          </p>
+
+          <p>
+            Oferecemos orientação para recuperar o acesso a perfis inativos,
+            resolver problemas de acesso e auxiliar na recuperação de contas
+            com verificação em duas etapas, utilizando os procedimentos
+            oficiais das plataformas.
+          </p>
+
+          <p>
+            Nosso objetivo é proporcionar um atendimento rápido, seguro e
+            acessível, com qualidade e preço justo.
+          </p>
+
+          <p>
+            Para mais informações, entre em contato pelo WhatsApp:
+            <strong>(41) 99531-9402</strong>.
+          </p>
+
+          <p>
+            <strong>
+              Agradecemos pela confiança!<br>
+              SERVIÇOS DIGITAIS BR
+            </strong>
+          </p>
+
+          <div class="security-note">
+            <span aria-hidden="true">🔒</span>
+            <div>
+              <strong>Sua segurança vem primeiro.</strong><br>
+              Nunca compartilhe senhas ou códigos de verificação.
+              A orientação é realizada pelos procedimentos oficiais
+              de cada plataforma.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="content-section contact-section" id="contato">
-      <div class="section-inner">
-        <h2 class="section-title">Entre em contato</h2>
-        <p>Fale com a equipe pelo WhatsApp para tirar suas dúvidas e receber orientação.</p>
-        <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">☎ Conversar pelo WhatsApp</a>
+      <div class="wrap">
+        <div class="section-kicker">Estamos à disposição</div>
+        <h2 class="section-title">Precisa de ajuda com sua conta?</h2>
+        <p>
+          Fale com a equipe pelo WhatsApp para tirar suas dúvidas
+          e receber orientação.
+        </p>
+        <a class="button" href="https://wa.me/5541995319402" target="_blank" rel="noopener noreferrer">
+          ☏ Conversar pelo WhatsApp →
+        </a>
       </div>
     </section>
   </main>
